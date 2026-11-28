@@ -119,8 +119,9 @@ public class SettingsPanel extends VerticalLayout {
             ragContextService.addFileToContext(
                 new CustomMultipartFile(meta.fileName(), meta.contentType(), data));
 
-            // Update the files list
-            getUI().get().access(() -> updateFilesList());
+            // Update the files list. This callback already runs inside UI.access, so no
+            // getUI() lookup is needed; it is empty once the settings panel is closed.
+            updateFilesList();
 
           } catch (Exception e) {
             // The upload itself succeeded, so tell the user indexing failed instead of
