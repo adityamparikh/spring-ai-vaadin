@@ -65,7 +65,6 @@ public class MainView extends MasterDetailLayout {
 
     setMaster(chatContent);
     setAnimationEnabled(false);
-    setDetailMinSize("400px");
     setDetailSize("600px");
 
     loadChatHistory();
